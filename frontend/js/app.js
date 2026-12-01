@@ -24,6 +24,10 @@ const VIEW_META = {
     title: 'Project Recommendation Engine',
     subtitle: 'Build recruiter-ready portfolio projects that close your exact skill gaps',
   },
+  companies: {
+    title: 'Jobs & Applications Tracker',
+    subtitle: 'Explore sample career roles and manage your job application journey',
+  },
   mentor: {
     title: 'AI Career Mentor',
     subtitle: 'Context-aware career, technical, and interview guidance in English & हिंदी',
@@ -33,6 +37,41 @@ const VIEW_META = {
     subtitle: 'Manage your student profile, career target, skills, and language preference',
   },
 };
+
+const COMPANIES_STORAGE_KEY = 'skillbridge_companies_tracker';
+const COMPANY_STATUSES = ['Interested', 'Applied', 'Interview', 'Rejected', 'Offer'];
+const PREDEFINED_COMPANIES = [
+  { id: 'google', name: 'Google', jobTitle: 'Software Engineer Intern', location: 'India · Location varies by opening', description: 'Sample role idea focused on software engineering, problem-solving, and scalable systems.', careersUrl: 'https://www.google.com/about/careers/' },
+  { id: 'microsoft', name: 'Microsoft', jobTitle: 'Software Engineer Intern', location: 'India · Location varies by opening', description: 'Sample role idea across cloud, developer tools, AI, and software engineering.', careersUrl: 'https://careers.microsoft.com/' },
+  { id: 'amazon', name: 'Amazon', jobTitle: 'Software Development Engineer Intern', location: 'India · Location varies by opening', description: 'Sample SDE role idea involving programming, data structures, and distributed systems.', careersUrl: 'https://www.amazon.jobs/' },
+  { id: 'adobe', name: 'Adobe', jobTitle: 'Software Engineer Intern', location: 'India · Location varies by opening', description: 'Sample engineering role idea across creative cloud, web platforms, and digital products.', careersUrl: 'https://careers.adobe.com/' },
+  { id: 'ibm', name: 'IBM', jobTitle: 'Associate Developer', location: 'India · Location varies by opening', description: 'Sample entry-level role idea in enterprise software, cloud, and AI solutions.', careersUrl: 'https://www.ibm.com/careers/' },
+  { id: 'oracle', name: 'Oracle', jobTitle: 'Applications Developer', location: 'India · Location varies by opening', description: 'Sample developer role idea involving databases, cloud applications, and enterprise systems.', careersUrl: 'https://www.oracle.com/careers/' },
+  { id: 'tcs', name: 'TCS', jobTitle: 'Assistant System Engineer', location: 'India · Location varies by opening', description: 'Sample fresher role idea in software development, IT services, and technology consulting.', careersUrl: 'https://www.tcs.com/careers' },
+  { id: 'infosys', name: 'Infosys', jobTitle: 'Systems Engineer', location: 'India · Location varies by opening', description: 'Sample entry-level role idea across application development and digital transformation.', careersUrl: 'https://www.infosys.com/careers/' },
+  { id: 'wipro', name: 'Wipro', jobTitle: 'Project Engineer', location: 'India · Location varies by opening', description: 'Sample fresher role idea in software engineering, cloud, and technology delivery.', careersUrl: 'https://careers.wipro.com/' },
+  { id: 'accenture', name: 'Accenture', jobTitle: 'Associate Software Engineer', location: 'India · Location varies by opening', description: 'Sample entry-level software role idea across engineering and digital solutions.', careersUrl: 'https://www.accenture.com/careers' },
+  { id: 'flipkart', name: 'Flipkart', jobTitle: 'Software Development Engineer Intern', location: 'India · Location varies by opening', description: 'Sample product engineering role idea involving e-commerce platforms and scalable systems.', careersUrl: 'https://www.flipkartcareers.com/' },
+  { id: 'zoho', name: 'Zoho', jobTitle: 'Software Developer', location: 'India · Location varies by opening', description: 'Sample product development role idea involving web applications and SaaS products.', careersUrl: 'https://www.zoho.com/careers/' },
+];
+
+function loadCompaniesTrackerState() {
+  try {
+    const raw = localStorage.getItem(COMPANIES_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveCompaniesTrackerState(trackerState) {
+  try {
+    localStorage.setItem(COMPANIES_STORAGE_KEY, JSON.stringify(trackerState));
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
+}
 
 const state = {
   user: null,
@@ -46,6 +85,8 @@ const state = {
   projectRec: null,
   mentorMessages: [],
   mentorLanguage: 'English',
+  companiesTracker: loadCompaniesTrackerState(),
+  companySearch: '',
   analyzerForm: {
     careerGoal: '',
     experienceLevel: 'Beginner',
@@ -219,6 +260,9 @@ function renderCurrentView() {
       break;
     case 'projects':
       html = renderProjectsView();
+      break;
+    case 'companies':
+      html = renderCompaniesView();
       break;
     case 'mentor':
       html = renderMentorView();
@@ -1011,6 +1055,183 @@ function renderMentorView() {
   `;
 }
 
+function getCompanyEntry(companyId) {
+  const saved = state.companiesTracker[companyId] || {};
+  const company = PREDEFINED_COMPANIES.find((item) => item.id === companyId);
+  return {
+    role: typeof saved.role === 'string' && saved.role
+      ? saved.role
+      : (company?.jobTitle || ''),
+    status: COMPANY_STATUSES.includes(saved.status) ? saved.status : 'Interested',
+  };
+}
+
+function getCompanyStatusBadgeClass(status) {
+  switch (status) {
+    case 'Applied': return 'badge-amber';
+    case 'Interview': return 'badge-interview';
+    case 'Offer': return 'badge-emerald';
+    case 'Rejected': return 'badge-rose';
+    default: return 'badge-royal';
+  }
+}
+
+function renderCompaniesSummaryHtml() {
+  const counts = {
+    total: PREDEFINED_COMPANIES.length,
+    Interested: 0,
+    Applied: 0,
+    Interview: 0,
+    Offer: 0,
+  };
+
+  for (const company of PREDEFINED_COMPANIES) {
+    const { status } = getCompanyEntry(company.id);
+    if (counts[status] !== undefined) counts[status] += 1;
+  }
+
+  return `
+    <div class="kpi-card">
+      <span class="kpi-label">Sample Roles</span>
+      <div class="kpi-value">${counts.total}</div>
+      <span class="kpi-meta">Curated role ideas</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Interested</span>
+      <div class="kpi-value" style="color:var(--royal-400);">${counts.Interested}</div>
+      <span class="kpi-meta">Roles shortlisted</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Applied</span>
+      <div class="kpi-value" style="color:var(--amber);">${counts.Applied}</div>
+      <span class="kpi-meta">Applications tracked</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Interviews / Offers</span>
+      <div class="kpi-value" style="color:#67e8f9;">${counts.Interview + counts.Offer}</div>
+      <span class="kpi-meta">${counts.Interview} interviews · ${counts.Offer} offers</span>
+    </div>
+  `;
+}
+
+function renderCompaniesGridHtml() {
+  const query = state.companySearch.trim().toLowerCase();
+  const filtered = PREDEFINED_COMPANIES.filter((company) => {
+    const searchable = [company.name, company.jobTitle, company.location]
+      .join(' ')
+      .toLowerCase();
+    return searchable.includes(query);
+  });
+
+  if (!filtered.length) {
+    return `
+      <div class="empty-state" style="grid-column:1 / -1;">
+        <h3>No matching roles found</h3>
+        <p>Try another company name, job title, or location.</p>
+      </div>
+    `;
+  }
+
+  return filtered.map((company) => {
+    const entry = getCompanyEntry(company.id);
+    return `
+      <article class="card company-card" data-company-card="${company.id}">
+        <div class="company-card-head">
+          <div>
+            <span class="badge badge-royal">Sample role idea</span>
+            <h3 class="job-role-title">${escapeHtml(company.jobTitle)}</h3>
+            <p class="job-company">${escapeHtml(company.name)}</p>
+          </div>
+          <span class="badge ${getCompanyStatusBadgeClass(entry.status)}" data-company-badge="${company.id}">
+            ${escapeHtml(entry.status)}
+          </span>
+        </div>
+
+        <p class="company-desc">${escapeHtml(company.description)}</p>
+        <p class="job-location">⌖ ${escapeHtml(company.location)}</p>
+
+        <div class="company-fields">
+          <div class="form-group">
+            <label for="company-status-${company.id}">Application Status</label>
+            <select id="company-status-${company.id}" data-company-status="${company.id}">
+              ${COMPANY_STATUSES.map((status) =>
+                `<option value="${status}" ${entry.status === status ? 'selected' : ''}>${status}</option>`
+              ).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="company-card-footer">
+          <span style="font-size:11.5px;color:var(--text-muted);">Official career portal</span>
+          <a href="${escapeHtml(company.careersUrl)}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-secondary btn-sm">
+            View Jobs ↗
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderCompaniesView() {
+  return `
+    <div class="grid-4" id="companies-summary-grid">
+      ${renderCompaniesSummaryHtml()}
+    </div>
+
+    <div class="card">
+      <div class="companies-toolbar">
+        <div class="companies-search-wrap">
+          <label for="companies-search-input">Search Jobs & Companies</label>
+          <input
+            type="search"
+            id="companies-search-input"
+            value="${escapeHtml(state.companySearch)}"
+            placeholder="Search Software Engineer, Google, TCS..."
+          />
+        </div>
+        <p class="companies-note">
+          These are sample role ideas, not verified live vacancies. Check the official career portal for current openings and eligibility. Application status is saved in this browser.
+        </p>
+      </div>
+    </div>
+
+    <div class="companies-grid" id="companies-grid">
+      ${renderCompaniesGridHtml()}
+    </div>
+  `;
+}
+
+function attachCompaniesGridListeners() {
+  document.querySelectorAll('[data-company-status]').forEach((select) => {
+    select.addEventListener('change', () => {
+      const id = select.dataset.companyStatus;
+      const current = getCompanyEntry(id);
+      const nextStatus = select.value;
+
+      state.companiesTracker[id] = { ...current, status: nextStatus };
+      saveCompaniesTrackerState(state.companiesTracker);
+
+      const badge = document.querySelector(`[data-company-badge="${id}"]`);
+      if (badge) {
+        badge.className = `badge ${getCompanyStatusBadgeClass(nextStatus)}`;
+        badge.textContent = nextStatus;
+      }
+
+      const summaryGrid = el('companies-summary-grid');
+      if (summaryGrid) {
+        summaryGrid.innerHTML = renderCompaniesSummaryHtml();
+      }
+
+      if (typeof showToast === 'function') {
+        showToast('Application status updated');
+      }
+    });
+  });
+}
+
 function renderProfileView() {
   const u = state.user || {};
   return `
@@ -1291,6 +1512,20 @@ function attachViewListeners() {
 
   if (state.currentView === 'mentor') {
     scrollMentorToBottom();
+  }
+
+  // Companies Tracker listeners
+  const companySearchInput = el('companies-search-input');
+  if (companySearchInput) {
+    companySearchInput.addEventListener('input', (e) => {
+      state.companySearch = e.target.value;
+      const grid = el('companies-grid');
+      if (grid) {
+        grid.innerHTML = renderCompaniesGridHtml();
+        attachCompaniesGridListeners();
+      }
+    });
+    attachCompaniesGridListeners();
   }
 
   // Profile form

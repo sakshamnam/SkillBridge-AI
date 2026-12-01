@@ -1499,3 +1499,85 @@ a {
   }
 }
 
+/* ===== COMPANIES TRACKER ===== */
+.companies-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.companies-search-wrap {
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+.companies-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.companies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.company-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.company-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.company-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.company-fields {
+  display: grid;
+  gap: 10px;
+}
+
+.company-fields .form-group {
+  margin-bottom: 0;
+}
+
+.company-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge-interview {
+  background: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+@media (max-width: 1100px) {
+  .companies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .companies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
