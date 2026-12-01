@@ -2,6 +2,7 @@ import { api, clearStoredToken, getStoredToken, setStoredToken } from './api.js'
 import { MENTOR_STARTERS, POPULAR_CAREER_GOALS, SKILL_SUGGESTIONS } from './config.js';
 import { renderDonutChart, renderMatchTrend, renderRadialGauge, renderScoreBars } from './charts.js';
 import { escapeHtml, formatMarkdown, renderConfigAlert, showToast } from './ui.js';
+import { renderPortfolioMakerView, attachPortfolioMakerListeners } from './portfolio.js';
 
 const VIEW_META = {
   dashboard: {
@@ -28,6 +29,7 @@ const VIEW_META = {
     title: 'Jobs & Applications Tracker',
     subtitle: 'Explore sample career roles and manage your job application journey',
   },
+  'portfolio-maker': { title: 'AI Portfolio Maker', subtitle: 'Generate and download your personal developer website' },
   mentor: {
     title: 'AI Career Mentor',
     subtitle: 'Context-aware career, technical, and interview guidance in English & हिंदी',
@@ -83,6 +85,7 @@ const state = {
   roadmapProgress: null,
   progressData: null,
   projectRec: null,
+  portfolio: null,
   mentorMessages: [],
   mentorLanguage: 'English',
   companiesTracker: loadCompaniesTrackerState(),
@@ -263,6 +266,9 @@ function renderCurrentView() {
       break;
     case 'companies':
       html = renderCompaniesView();
+      break;
+    case 'portfolio-maker':
+      html = renderPortfolioMakerView(state);
       break;
     case 'mentor':
       html = renderMentorView();
@@ -1453,6 +1459,8 @@ function attachViewListeners() {
       }
     });
   });
+
+  if (state.currentView === "portfolio-maker") attachPortfolioMakerListeners(state, renderCurrentView);
 
   // Mentor listeners
   document.querySelectorAll('[data-mentor-lang]').forEach((btn) => {

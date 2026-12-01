@@ -17,6 +17,7 @@ import roadmapRoutes from './routes/roadmapRoutes.js';
 import progressRoutes from './routes/progressRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
 import mentorRoutes from './routes/mentorRoutes.js';
+import portfolioRoutes from './routes/portfolioRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -80,6 +81,7 @@ app.use('/api/roadmap', requireDatabase, roadmapRoutes);
 app.use('/api/progress', requireDatabase, progressRoutes);
 app.use('/api/projects', requireDatabase, projectRoutes);
 app.use('/api/mentor', requireDatabase, mentorRoutes);
+app.use('/api/portfolio', requireDatabase, portfolioRoutes);
 
 const frontendPath = path.join(__dirname, 'frontend');
 app.use(express.static(frontendPath));

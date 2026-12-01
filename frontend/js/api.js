@@ -97,6 +97,8 @@ export const api = {
       body: JSON.stringify({ status }),
     }),
 
+  generatePortfolio: (payload) => request('/portfolio/generate', { method: 'POST', body: JSON.stringify(payload) }),
+
   getMentorHistory: () => request('/mentor/history', { method: 'GET' }),
   sendMentorMessage: (payload) =>
     request('/mentor/chat', { method: 'POST', body: JSON.stringify(payload) }),

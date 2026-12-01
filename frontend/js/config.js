@@ -6,7 +6,7 @@ const isLocalhost =
 export const API_BASE_URL =
   window.SKILLBRIDGE_API_URL ||
   (isLocalhost
-    ? 'http://localhost:5001/api'
+    ? 'http://127.0.0.1:5001/api'
     : 'https://skillbridge-ai-backend-glow.onrender.com/api');
 
 export const POPULAR_CAREER_GOALS = [

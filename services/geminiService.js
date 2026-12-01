@@ -604,3 +604,48 @@ Guidelines:
     handleGeminiError(error);
   }
 };
+
+export const generatePersonalPortfolio = async (profile) => {
+  const ai = getClient();
+
+  const schema = {
+    type: Type.OBJECT,
+    properties: {
+      about: { type: Type.STRING },
+      skills: { type: Type.ARRAY, items: { type: Type.STRING } },
+      education: { type: Type.STRING },
+      projects: { type: Type.ARRAY, items: {
+        type: Type.OBJECT,
+        properties: {
+          title: { type: Type.STRING },
+          description: { type: Type.STRING },
+          technologies: { type: Type.STRING },
+        },
+        required: ['title', 'description', 'technologies'],
+      }},
+      experience: { type: Type.STRING },
+      tagline: { type: Type.STRING },
+    },
+    required: ['about', 'skills', 'education', 'projects', 'experience', 'tagline'],
+  };
+
+  const prompt = `Create polished, truthful portfolio website content for this student.
+Do not invent degrees, employers, awards, metrics, project results or experience.
+Improve wording but preserve the supplied facts. Empty fields should remain empty.
+Profile: ${JSON.stringify(profile)}
+Return concise, professional content suitable for a modern developer portfolio.`;
+
+  try {
+    const { response } = await generateWithResilience(ai, {
+      contents: prompt,
+      config: {
+        temperature: 0.5,
+        responseMimeType: 'application/json',
+        responseSchema: schema,
+      },
+    });
+    return safeJsonParse(response.text);
+  } catch (error) {
+    handleGeminiError(error);
+  }
+};
