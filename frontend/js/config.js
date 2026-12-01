@@ -7,7 +7,7 @@ export const API_BASE_URL =
   window.SKILLBRIDGE_API_URL ||
   (isLocalhost
     ? 'http://localhost:5001/api'
-    : 'https://skillbridge-ai-backend.onrender.com/api');
+    : 'https://skillbridge-ai-backend-glow.onrender.com/api');
 
 export const POPULAR_CAREER_GOALS = [
   'Full Stack Developer',
