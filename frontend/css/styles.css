@@ -1247,3 +1247,255 @@ label {
   .gauge-wrap { flex-direction: column; align-items: flex-start; }
   .step-top { flex-direction: column; }
 }
+
+/* =========================================
+   SKILLBRIDGE AI — PREMIUM SAAS POLISH
+========================================= */
+
+:root {
+  --bg-canvas: #080817;
+  --bg-surface: #101025;
+  --bg-elevated: #17172f;
+  --bg-hover: #202044;
+  --accent-primary: #8b5cf6;
+  --accent-primary-hover: #a78bfa;
+  --accent-secondary: #6366f1;
+  --accent-cyan: #22d3ee;
+  --border-subtle: rgba(167, 139, 250, 0.14);
+  --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(124, 58, 237, .13), transparent 35%),
+    radial-gradient(ellipse at 90% 15%, rgba(34, 211, 238, .07), transparent 30%),
+    var(--bg-canvas);
+}
+
+#app-shell {
+  background: transparent;
+}
+
+.sidebar {
+  background: rgba(13, 13, 31, .88);
+  border-right: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px);
+}
+
+.topbar {
+  background: rgba(10, 10, 26, .76);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+}
+
+.main-content {
+  animation: sb-enter .45s ease both;
+}
+
+.card,
+.kpi-card,
+.auth-card,
+.mentor-chat-card,
+.panel {
+  background: linear-gradient(145deg, rgba(24, 24, 49, .94), rgba(14, 14, 32, .96));
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.card:hover,
+.kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, .34);
+  box-shadow: 0 18px 45px rgba(76, 29, 149, .16);
+}
+
+button,
+.btn,
+.primary-btn {
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+button:hover,
+.btn:hover,
+.primary-btn:hover {
+  filter: brightness(1.1);
+}
+
+button:active,
+.btn:active,
+.primary-btn:active {
+  transform: scale(.98);
+}
+
+.nav-item {
+  border: 1px solid transparent;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.nav-item.active {
+  background: linear-gradient(100deg, rgba(139, 92, 246, .22), rgba(99, 102, 241, .09));
+  border-color: rgba(167, 139, 250, .2);
+  box-shadow: inset 3px 0 0 #a78bfa;
+}
+
+input,
+select,
+textarea {
+  background-color: rgba(8, 8, 24, .8);
+  border-color: rgba(167, 139, 250, .2);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .15);
+  outline: none;
+}
+
+.auth-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, .2), transparent 38%),
+    radial-gradient(circle at 85% 75%, rgba(34, 211, 238, .1), transparent 35%);
+}
+
+.auth-hero-body h1 {
+  background: linear-gradient(100deg, #fff 15%, #c4b5fd 58%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge,
+.skill-chip,
+.goal-pill {
+  border-color: rgba(167, 139, 250, .2);
+}
+
+::selection {
+  background: rgba(139, 92, 246, .35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+@keyframes sb-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  .card,
+  .kpi-card {
+    border-radius: 16px;
+  }
+
+  .main-content {
+    padding: 16px 12px 30px;
+  }
+
+  .topbar-title {
+    font-size: 16px;
+  }
+
+  .card,
+  .kpi-card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== PREMIUM INTERACTIONS ===== */
+
+.card,
+.kpi-card,
+.auth-card,
+.mentor-chat-card,
+.panel,
+.stat-card,
+.feature-card {
+  position: relative;
+  transition:
+    transform .3s cubic-bezier(.2,.8,.2,1),
+    border-color .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+.card:hover,
+.kpi-card:hover,
+.auth-card:hover,
+.mentor-chat-card:hover,
+.panel:hover,
+.stat-card:hover,
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139, 92, 246, .55);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, .32),
+    0 0 25px rgba(139, 92, 246, .13);
+}
+
+.kpi-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(40, 32, 75, .96),
+    rgba(18, 18, 42, .98)
+  );
+}
+
+button,
+.btn,
+.nav-item,
+.skill-chip,
+.goal-pill {
+  transition: all .25s cubic-bezier(.2,.8,.2,1);
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(139, 92, 246, .2);
+}
+
+.nav-item:hover {
+  background: rgba(139, 92, 246, .13);
+  border-color: rgba(167, 139, 250, .2);
+  transform: translateX(3px);
+}
+
+.skill-chip:hover,
+.goal-pill:hover {
+  border-color: rgba(34, 211, 238, .55);
+  background: rgba(34, 211, 238, .09);
+  transform: translateY(-2px);
+}
+
+a {
+  transition: color .2s ease;
+}
+
+@media (hover: none) {
+  .card:hover,
+  .kpi-card:hover,
+  .auth-card:hover,
+  .panel:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+}
+
