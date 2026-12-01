@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge AI — Career Skill Gap &amp; Learning Roadmap Platform</title>
+  <meta name="description" content="AI-powered skill gap analysis, personalized learning roadmaps, portfolio project recommendations, and bilingual career mentoring for students and freshers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTHENTICATION SCREEN -->
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-hero">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 7H20V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">SkillBridge AI</span>
+          <span class="brand-tag">Career Intelligence Platform</span>
+        </div>
+      </div>
+
+      <div class="auth-hero-body">
+        <div class="pill-badge">Built for Students &amp; Freshers in India</div>
+        <h1>Turn skill ambiguity into a clear, measurable engineering roadmap.</h1>
+        <p class="hero-subtitle">
+          Evaluate your current technical stack against real hiring expectations, uncover priority gaps with transparent scoring, and follow a structured roadmap guided by an English &amp; Hindi AI Mentor.
+        </p>
+
+        <div class="feature-highlights">
+          <div class="highlight-item">
+            <span class="highlight-dot"></span>
+            <div>
+              <strong>Transparent Skill Gap Scoring</strong>
+              <span>Weighted Core, Tools &amp; Experience match breakdown powered by Gemini AI.</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-dot"></span>
+            <div>
+              <strong>Persistent Learning Roadmap</strong>
+              <span>Step-by-step objectives, mini-projects, and progress saved to MongoDB.</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-dot"></span>
+            <div>
+              <strong>Bilingual AI Career Mentor</strong>
+              <span>Ask technical, project, or interview prep questions in English or हिंदी.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="system-status-banner" class="system-status-pill">
+        <span class="status-indicator" id="health-dot"></span>
+        <span id="health-text">Checking backend connection...</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to access your roadmap, progress, and AI mentor.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="aarav.sharma@college.edu" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+
+          <div id="login-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-header">
+            <h2>Start your career bridge</h2>
+            <p>Create your student profile to analyze skills and build your roadmap.</p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" placeholder="Ananya Verma" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="reg-college">College / City (Optional)</label>
+              <input type="text" id="reg-college" placeholder="NIT Trichy / Pune" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="ananya@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-password">Password (min 6 chars)</label>
+              <input type="password" id="reg-password" placeholder="Create password" minlength="6" required autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label for="reg-level">Experience Level</label>
+              <select id="reg-level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-goal">Target Career Goal</label>
+            <input type="text" id="reg-goal" list="career-roles-datalist" placeholder="e.g., Full Stack Developer" />
+          </div>
+
+          <div id="register-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-top">
+        <div class="brand-lockup compact">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 7H20V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">SkillBridge AI</span>
+            <span class="brand-tag">Student Workspace</span>
+          </div>
+        </div>
+        <button type="button" id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation">
+          ✕
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◫</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="analyzer">
+          <span class="nav-icon">◎</span>
+          <span>Skill Gap Analyzer</span>
+        </button>
+        <button type="button" class="nav-item" data-view="roadmap">
+          <span class="nav-icon">▤</span>
+          <span>Learning Roadmap</span>
+        </button>
+        <button type="button" class="nav-item" data-view="progress">
+          <span class="nav-icon">◔</span>
+          <span>Progress Tracker</span>
+        </button>
+        <button type="button" class="nav-item" data-view="projects">
+          <span class="nav-icon">❖</span>
+          <span>Project Engine</span>
+        </button>
+        <button type="button" class="nav-item" data-view="mentor">
+          <span class="nav-icon">✦</span>
+          <span>AI Career Mentor</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <span class="nav-icon">⚙</span>
+          <span>Profile &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar" id="sidebar-avatar">S</div>
+          <div class="user-meta">
+            <strong id="sidebar-user-name">Student</strong>
+            <span id="sidebar-user-goal">Set career goal</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-full btn-sm">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open navigation">
+            ☰
+          </button>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">Student Dashboard</h1>
+            <p id="topbar-subtitle" class="topbar-subtitle">Overview of your career readiness and roadmap execution</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="goal-pill" id="topbar-goal-pill">Target: Not Set</div>
+          <div class="ai-status-chip" id="topbar-ai-chip" title="Backend &amp; Gemini API configuration status">
+            <span class="status-dot" id="topbar-status-dot"></span>
+            <span id="topbar-status-label">Connected</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- Dynamic view rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <datalist id="career-roles-datalist">
+    <option value="Full Stack Developer"></option>
+    <option value="Data Analyst"></option>
+    <option value="AI / ML Engineer"></option>
+    <option value="Backend Developer"></option>
+    <option value="Frontend Developer"></option>
+    <option value="Cloud &amp; DevOps Engineer"></option>
+    <option value="Android / Mobile Developer"></option>
+    <option value="Cybersecurity Analyst"></option>
+  </datalist>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
